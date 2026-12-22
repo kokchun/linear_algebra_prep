@@ -235,3 +235,4 @@ Session.vim
 *.un~
 .vimrc.local
 tags
+.DS_Store

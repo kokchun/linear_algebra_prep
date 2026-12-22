@@ -34,6 +34,7 @@ Ruff is a formatter and linter for python and pre-commit can make it run before 
 
 ```bash
 uv tool install ruff 
+uv tool install pre-commit 
 ```
 
 To run it manually 
