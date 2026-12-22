@@ -14,10 +14,9 @@ def _(mo):
 @app.cell
 def _():
     import warnings
-
     warnings.filterwarnings("ignore", category=SyntaxWarning)
-    import marimo as mo
-    from manim import Circle, Create, Scene
+    from manim import Scene, Create, Circle
+    import marimo as mo 
 
     class Demo(Scene):
         def construct(self):
@@ -25,30 +24,32 @@ def _():
 
     scene = Demo()
     scene.render()
-    mo.video(
-        src=str(scene.renderer.file_writer.movie_file_path),
-        controls=True,
-        autoplay=True,
-        loop=True,
-    )
+    mo.video(src=str(scene.renderer.file_writer.movie_file_path), controls=True, autoplay=True, loop=True)
     return (mo,)
+
+
+@app.cell
+def _(mo):
+    flavor = mo.ui.dropdown(["latte", "frappe", "macchiato", "mocha"], value="mocha", label="Theme")
+    flavor
+    return (flavor,)
+
+
+@app.cell
+def _(flavor):
+    flavor.value
+
+
+@app.cell
+def _(flavor):
+    from themes.catpuccin import apply_theme
+
+    apply_theme(flavor.value)
 
 
 @app.cell
 def _():
     return
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
-    import marimo as mo
-
-    return (mo,)
 
 
 if __name__ == "__main__":

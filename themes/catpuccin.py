@@ -1,10 +1,11 @@
 from manim import *
+from pathlib import Path
 
 PALETTES = {
     "latte": dict(
         rosewater="#dc8a78",
         flamingo="#dd7878",
-        pink="#ea76cb",
+    pink="#ea76cb",
         mauve="#8839ef",
         red="#d20f39",
         maroon="#e64553",
@@ -96,7 +97,8 @@ PALETTES = {
 }
 
 
-def apply_theme(name: str = "mocha", cfg_dir: str = "themes"):
+def apply_theme(name: str = "mocha"):
+    cfg_dir = Path(__file__).parent
     p = PALETTES[name]
     config.digest_file(f"{cfg_dir}/{name}.cfg")
     config.background_color = p["base"]

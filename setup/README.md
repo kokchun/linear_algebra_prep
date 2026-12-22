@@ -24,6 +24,7 @@ uv run marimo edit notebook_name.py &
 > [!NOTE]
 > unlike jupyter notebook that is long json file, marimo notebooks are simple python scripts
 
+
 ## gitignore
 
 Very important to add media to your gitignore as manim videos will be very large.
@@ -45,6 +46,7 @@ uv run ruff format .
 ```
 
 Now add it to pre-commit by creating a file in the root called `.pre-commit-config.yaml` and add the same content as the file in this repo. 
+
 
 
 

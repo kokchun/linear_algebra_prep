@@ -1,0 +1,84 @@
+set showmode
+set number
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+set scrolloff=8
+
+let mapleader = " "
+
+autocmd FileType sh setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+autocmd FileType sh setlocal autoindent smartindent
+syntax on
+
+call plug#begin()
+" markdown
+Plug 'SirVer/ultisnips'
+Plug 'honza/vim-snippets'
+" rust
+Plug 'rust-lang/rust.vim'
+Plug 'neoclide/coc.nvim', {'branch': 'release'}
+
+" themes
+Plug 'sickill/vim-monokai'
+
+" toggle comments
+Plug 'tpope/vim-commentary'
+call plug#end()
+" markdown
+Plug 'preservim/vim-markdown'          " folding, syntax, TOC, link navigation
+Plug 'godlygeek/tabular'               " required by vim-markdown for table alignment
+Plug 'dhruvasagar/vim-table-mode'      " auto-format tables as you type
+Plug 'mzlogin/vim-markdown-toc'        " generate TOC
+Plug 'junegunn/goyo.vim'               " distraction-free writing
+
+" python
+Plug 'dense-analysis/ale'              " async linting/fixing (ruff, mypy)
+Plug 'davidhalter/jedi-vim'            " completion, goto definition, docs, rename
+Plug 'tmhedberg/SimpylFold'            " smart folding of functions/classes
+Plug 'Vimjas/vim-python-pep8-indent'   " correct indentation
+Plug 'vim-python/python-syntax'        " better highlighting
+Plug 'jeetsukumaran/vim-pythonsense'   " text objects for functions/classes
+Plug 'jpalardy/vim-slime'              " send code to a REPL/tmux pane
+Plug 'preservim/tagbar'                " outline of classes/functions
+Plug 'junegunn/fzf.vim'                " fuzzy find files/symbols
+
+" autocomplete
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'      " auto-installs/configures servers
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+
+let g:UltiSnipsExpandTrigger = '<tab>'
+
+" rust
+nnoremap <leader>r :term cargo run<CR>
+
+nmap <C-k>c gcc
+xmap <C-k>c gc
+nmap <C-k>u gcc
+xmap <C-k>u gc
+
+syntax enable
+filetype plugin indent on
+let g:rustfmt_autosave = 1
+
+
+inoremap <silent><expr> <Tab> coc#pum#visible() ? coc#pum#next(1) : "\<Tab>"
+inoremap <silent><expr> <S-Tab> coc#pum#visible() ? coc#pum#prev(1) : "\<S-Tab>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
+
+inoremap <silent><expr> <Tab> coc#pum#visible() ? coc#pum#next(1) : "\<Tab>"
+inoremap <silent><expr> <S-Tab> coc#pum#visible() ? coc#pum#prev(1) : "\<S-Tab>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
+
+set termguicolors
+syntax on
+colorscheme monokai
+
+
+"augroup ruff_format
+  autocmd!
+  autocmd BufWritePre
