@@ -13,10 +13,25 @@ def _(mo):
 
 @app.cell
 def _():
-    print("hello")
-    5+5
+    import warnings
 
-    return
+    warnings.filterwarnings("ignore", category=SyntaxWarning)
+    import marimo as mo
+    from manim import Circle, Create, Scene
+
+    class Demo(Scene):
+        def construct(self):
+            self.play(Create(Circle()))
+
+    scene = Demo()
+    scene.render()
+    mo.video(
+        src=str(scene.renderer.file_writer.movie_file_path),
+        controls=True,
+        autoplay=True,
+        loop=True,
+    )
+    return (mo,)
 
 
 @app.cell
