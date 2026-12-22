@@ -18,6 +18,7 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+# F403 - star import, F405 - names possibly from * import
 ignore = ["E501", "F403", "F405"]
 
 [tool.ruff.format]
