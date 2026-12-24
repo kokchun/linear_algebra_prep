@@ -18,7 +18,7 @@ uv add marimo nbformat ipykernel numpy matplotlib manim
 To create and run a marimo notebook
 
 ```bash
-uv run marimo edit notebook_name.py &
+uv run marimo edit notebook_name.py --watch
 ```
 
 
@@ -43,3 +43,15 @@ uv run ruff format .
 ```
 
 Now add it to pre-commit by creating a file in the root called `.pre-commit-config.yaml` and add the same content as the file in this repo.
+
+Install the pre-commit hook
+
+```bash
+uv run pre-commit install
+```
+
+To run pre-commit on all files
+
+```bash
+uv run pre-commit --all-files
+```
