@@ -14,7 +14,7 @@ def _(mo):
 @app.cell
 def _():
     import marimo as mo
-    import manim as m 
+    import manim as m
 
     return m, mo
 
@@ -23,7 +23,7 @@ def _():
 def _(m):
     class Vectors(m.Scene):
         def construct(self):
-            plane = m.NumberPlane(x_range=[-7,7], y_range= [-5,5])
+            plane = m.NumberPlane(x_range=[-7, 7], y_range=[-5, 5])
             self.add(plane)
 
     vectors = Vectors()

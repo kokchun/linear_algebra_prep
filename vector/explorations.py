@@ -6,9 +6,13 @@ app = marimo.App(width="medium", auto_download=["ipynb"])
 
 @app.cell
 def _():
-    import marimo as mo 
+    import marimo as mo
 
-    flavor = mo.ui.dropdown(["latte", "frappe", "macchiato", "mocha", "monokai"], value="monokai", label="Theme")
+    flavor = mo.ui.dropdown(
+        ["latte", "frappe", "macchiato", "mocha", "monokai"],
+        value="monokai",
+        label="Theme",
+    )
     flavor
     return flavor, mo
 
@@ -23,9 +27,9 @@ def _(flavor):
 @app.cell
 def _(mo):
     import warnings
+
     warnings.filterwarnings("ignore", category=SyntaxWarning)
     from manim import Scene, Create, Circle, Dot
-
 
     class Demo(Scene):
         def construct(self):
@@ -33,7 +37,12 @@ def _(mo):
 
     scene = Demo()
     scene.render()
-    mo.video(src=str(scene.renderer.file_writer.movie_file_path), controls=True, autoplay=True, loop=True)
+    mo.video(
+        src=str(scene.renderer.file_writer.movie_file_path),
+        controls=True,
+        autoplay=True,
+        loop=True,
+    )
 
 
 @app.cell
