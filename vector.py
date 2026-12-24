@@ -54,6 +54,7 @@ def _(m, mo, p):
                 },
                 x_axis_config={"color": p["green"]},
             )
+
             self.add(plane)
 
     vectors = Vectors()
@@ -63,21 +64,6 @@ def _(m, mo, p):
     print(image_path)
 
     mo.image(image_path)
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
-    return
 
 
 if __name__ == "__main__":
