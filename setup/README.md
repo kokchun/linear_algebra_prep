@@ -21,9 +21,6 @@ To create and run a marimo notebook
 uv run marimo edit notebook_name.py &
 ```
 
-> [!NOTE]
-> unlike jupyter notebook that is long json file, marimo notebooks are simple python scripts
-
 
 ## gitignore
 

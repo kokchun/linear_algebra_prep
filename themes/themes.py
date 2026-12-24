@@ -94,26 +94,52 @@ PALETTES = {
         mantle="#181825",
         crust="#11111b",
     ),
+    "monokai": dict(
+        rosewater="#f8f8f2",
+        flamingo="#f92672",
+        pink="#f92672",
+        mauve="#ae81ff",
+        red="#f92672",
+        maroon="#f92672",
+        peach="#fd971f",
+        yellow="#e6db74",
+        green="#a6e22e",
+        teal="#66d9ef",
+        sky="#66d9ef",
+        sapphire="#66d9ef",
+        blue="#66d9ef",
+        lavender="#ae81ff",
+        text="#f8f8f2",
+        subtext="#cfcfc2",
+        overlay="#75715e",
+        surface="#49483e",
+        base="#272822",
+        mantle="#1e1f1c",
+        crust="#171814",
+    ),
 }
 
 
-def apply_theme(name: str = "mocha"):
+def apply_theme(name: str = "monokai"):
     cfg_dir = Path(__file__).parent
     p = PALETTES[name]
     config.digest_file(f"{cfg_dir}/{name}.cfg")
     config.background_color = p["base"]
 
-    Mobject.set_default(color=p["text"])
-    VMobject.set_default(color=p["text"])
-    Text.set_default(color=p["text"])
-    Tex.set_default(color=p["text"])
-    MathTex.set_default(color=p["text"])
-    Line.set_default(color=p["text"])
-    Arrow.set_default(color=p["mauve"])
-    Circle.set_default(color=p["blue"])
-    Square.set_default(color=p["green"])
-    Rectangle.set_default(color=p["peach"])
-    Dot.set_default(color=p["peach"])
+    for cls in (
+        Mobject,
+        VMobject,
+        Text,
+        Tex,
+        MathTex,
+        Line,
+        Arrow,
+        Circle,
+        Square,
+        Rectangle,
+        Dot,
+    ):
+        cls.set_default(color=p["red"])
     Axes.set_default(axis_config={"color": p["overlay"]})
     NumberPlane.set_default(
         background_line_style={
