@@ -55,3 +55,15 @@ To run pre-commit on all files
 ```bash
 uv run pre-commit --all-files
 ```
+
+## LaTeX
+
+Manim uses LaTeX to render numbers and formulas. So install it
+
+```bash
+# mac
+brew install --cask mactex-no-gui
+
+# windows
+winget install MiKTeX.MiKTeX
+```

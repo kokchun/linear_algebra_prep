@@ -19,7 +19,6 @@ def _():
     import marimo as mo
 
     from themes.themes import apply_theme
-    from utils.utils import cartesian_plane
 
     theme = mo.ui.dropdown(
         ["latte", "frappe", "macchiato", "mocha", "monokai"],
@@ -28,7 +27,7 @@ def _():
     )
 
     theme
-    return apply_theme, cartesian_plane, m, mo, theme
+    return apply_theme, m, mo, theme
 
 
 @app.cell
@@ -37,25 +36,30 @@ def _(apply_theme, theme):
     print(p)
 
 
-@app.cell
-def _(cartesian_plane, m, mo):
-    m.config.output_file = "vectors.png"
+app._unparsable_cell(
+    r"""
+    m.config.output_file = "vector.png"
 
-    plane = cartesian_plane()
+    plane = cartesian_plane(x_range=(-5,5),y_range=(-3,5), x_length=14)
+    vector = Vector2D(plane)
+
 
     class Vectors(m.Scene):
+        vectors = [
+    vector((0,0), end=(x,y)
+            for x, y in [(2, 2), (-3, 4)]
+        ]
+
         def construct(self):
-            self.add(plane)
+            self.add(plane, *self.vectors)
 
     vectors = Vectors()
 
-    image_path = vectors.renderer.file_writer.image_file_path
-
-    print(isinstance(vectors, m.Scene))
-    print(image_path)
-
-    mo.image(image_path)
-    return (image_path,)
+    render = Render(vectors)
+    mo.image(render.render_image())
+    """,
+    name="_",
+)
 
 
 @app.cell
@@ -64,13 +68,8 @@ def _(m):
 
 
 @app.cell
-def _(image_path):
-    image_path
-
-
-@app.cell
-def _():
-    return
+def _(m):
+    type(m.Arrow()), isinstance(m.Arrow(), m.Mobject)
 
 
 if __name__ == "__main__":
