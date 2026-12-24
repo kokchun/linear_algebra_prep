@@ -13,8 +13,8 @@ def _(mo):
 
 @app.cell
 def _():
-    import marimo as mo
     import manim as m
+    import marimo as mo
 
     return m, mo
 

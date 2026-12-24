@@ -15,11 +15,16 @@ def _(mo):
 
 @app.cell
 def _():
-    import marimo as mo 
-    import manim as m 
+    import manim as m
+    import marimo as mo
+
     from themes.themes import apply_theme
 
-    theme = mo.ui.dropdown(["latte", "frappe", "macchiato", "mocha", "monokai"], value="monokai", label="Theme")
+    theme = mo.ui.dropdown(
+        ["latte", "frappe", "macchiato", "mocha", "monokai"],
+        value="monokai",
+        label="Theme",
+    )
 
     theme
     return apply_theme, m, mo, theme
@@ -38,7 +43,17 @@ def _(m, mo, p):
 
     class Vectors(m.Scene):
         def construct(self):
-            plane = m.NumberPlane(x_range=[-7,7], y_range=[-5,5],y_length=7.5, axis_config={"include_tip": True, "tip_width":.15, "tip_height":.15}, x_axis_config={"color": p["green"]})
+            plane = m.NumberPlane(
+                x_range=[-7, 7],
+                y_range=[-5, 5],
+                y_length=7.5,
+                axis_config={
+                    "include_tip": True,
+                    "tip_width": 0.15,
+                    "tip_height": 0.15,
+                },
+                x_axis_config={"color": p["green"]},
+            )
             self.add(plane)
 
     vectors = Vectors()

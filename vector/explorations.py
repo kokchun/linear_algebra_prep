@@ -21,7 +21,7 @@ def _():
 def _(flavor):
     from themes.themes import apply_theme
 
-    p = apply_theme(flavor.value)
+    apply_theme(flavor.value)
 
 
 @app.cell
@@ -29,7 +29,7 @@ def _(mo):
     import warnings
 
     warnings.filterwarnings("ignore", category=SyntaxWarning)
-    from manim import Scene, Create, Circle, Dot
+    from manim import Circle, Create, Dot, Scene
 
     class Demo(Scene):
         def construct(self):

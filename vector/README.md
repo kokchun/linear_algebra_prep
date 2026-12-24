@@ -1,7 +1,4 @@
-# Vectors fundamentals 
+# Vectors fundamentals
 
 
-## Read more 
-
-
-
+## Read more

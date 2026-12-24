@@ -1,5 +1,6 @@
-from manim import *
 from pathlib import Path
+
+from manim import *
 
 PALETTES = {
     "latte": dict(
