@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import manim as m
+import marimo as mo
 
 
-def cartesian_coordinates():
+def cartesian_plane():
     plane = m.NumberPlane(
         x_range=[-7, 7],
         y_range=[-5, 5],
@@ -16,3 +19,15 @@ def cartesian_coordinates():
     )
 
     return plane
+
+
+class Render:
+    def __init__(self, image_scene: m.Scene, filename: str):
+        self.image_scene = image_scene
+        self.filename = filename
+
+    def render_image(self) -> Path:
+        m.config.output_file = self.filename
+        self.image_scene.render()
+        path = self.image_scene.renderer.file_writer.image_file_path
+        mo.image(path)
