@@ -36,19 +36,15 @@ def _(apply_theme, theme):
     print(p)
 
 
-app._unparsable_cell(
-    r"""
+@app.cell
+def _(Render, Vector2D, cartesian_plane, m, mo):
     m.config.output_file = "vector.png"
 
-    plane = cartesian_plane(x_range=(-5,5),y_range=(-3,5), x_length=14)
+    plane = cartesian_plane(x_range=(-5, 5), y_range=(-3, 5), x_length=14)
     vector = Vector2D(plane)
 
-
     class Vectors(m.Scene):
-        vectors = [
-    vector((0,0), end=(x,y)
-            for x, y in [(2, 2), (-3, 4)]
-        ]
+        vectors = [vector((0, 0), end=(x, y)) for x, y in [(2, 2), (-3, 4)]]
 
         def construct(self):
             self.add(plane, *self.vectors)
@@ -57,9 +53,6 @@ app._unparsable_cell(
 
     render = Render(vectors)
     mo.image(render.render_image())
-    """,
-    name="_",
-)
 
 
 @app.cell
