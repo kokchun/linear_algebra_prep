@@ -19,6 +19,8 @@ def _():
     import marimo as mo
 
     from themes.themes import apply_theme
+    from utils.geometry import Vector2D, cartesian_plane
+    from utils.utils import Render
 
     theme = mo.ui.dropdown(
         ["latte", "frappe", "macchiato", "mocha", "monokai"],
@@ -27,7 +29,7 @@ def _():
     )
 
     theme
-    return apply_theme, m, mo, theme
+    return Render, Vector2D, apply_theme, cartesian_plane, m, mo, theme
 
 
 @app.cell
@@ -41,10 +43,10 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
     m.config.output_file = "vector.png"
 
     plane = cartesian_plane(x_range=(-5, 5), y_range=(-3, 5), x_length=14)
-    vector = Vector2D(plane)
+    v = Vector2D(plane)
 
     class Vectors(m.Scene):
-        vectors = [vector((0, 0), end=(x, y)) for x, y in [(2, 2), (-3, 4)]]
+        vectors = [v.vector((0, 0), end=(x, y)) for x, y in [(2, 2), (-3, 4)]]
 
         def construct(self):
             self.add(plane, *self.vectors)
