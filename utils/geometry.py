@@ -39,3 +39,9 @@ class Vector2D:
             stroke_width=3,
             tip_length=0.15,
         )
+
+    def label(self, value, i, orientation=m.UR) -> m.Mobject:
+        vector = self.vector((0, 0), end=value)
+        return m.MathTex(
+            rf"\vec{{v}}_{{{i}}} = ({value[0]}, {value[1]})", font_size=24
+        ).next_to(vector.get_end(), orientation, buff=m.SMALL_BUFF)
