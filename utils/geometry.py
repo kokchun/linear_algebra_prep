@@ -14,8 +14,8 @@ def cartesian_plane(x_range=(-7, 7), y_range=(-5, 5), **kwargs):
             "decimal_number_config": {"color": m.GREY, "num_decimal_places": 0},
             "tip_shape": m.StealthTip,
         },
-        x_axis_config={"color": m.WHITE},
-        y_axis_config={"color": m.WHITE},
+        x_axis_config={"color": m.GRAY_C},
+        y_axis_config={"color": m.GRAY_C},
         **kwargs,
     )
 
