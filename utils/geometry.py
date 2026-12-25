@@ -40,8 +40,8 @@ class Vector2D:
             tip_length=0.15,
         )
 
-    def label(self, value, i, orientation=m.UR) -> m.Mobject:
+    def label(self, value, i, orientation=m.UR, **kwargs) -> m.Mobject:
         vector = self.vector((0, 0), end=value)
         return m.MathTex(
-            rf"\vec{{v}}_{{{i}}} = ({value[0]}, {value[1]})", font_size=24
+            rf"\vec{{v}}_{{{i}}} = ({value[0]}, {value[1]})", font_size=24, **kwargs
         ).next_to(vector.get_end(), orientation, buff=m.SMALL_BUFF)

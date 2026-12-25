@@ -65,14 +65,11 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
 
         def construct(self):
             labels = [
-                v.label(vec, i, orientation)
-                for i, (vec, orientation) in enumerate(
-                    zip([v1, v2], [m.UR, m.UL], strict=False), start=1
+                v.label(vec, i, orientation, color=m.WHITE).shift(shift)
+                for i, (vec, orientation, shift) in enumerate(
+                    zip([v1, v2], [m.UR, m.UL], [m.LEFT * 0.5, m.RIGHT], strict=False),
+                    start=1,
                 )
-                # m.MathTex(rf"\vec{{v}}_{i} = ({v[0]},{v[1]})", font_size=24).next_to(
-                #     self.vectors[i].get_end(), m.UR, buff=m.SMALL_BUFF
-                # )
-                # for i, v in enumerate([v1, v2])
             ]
 
             self.add(plane, *self.vectors, *labels)
@@ -81,6 +78,11 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
 
     render = Render(vectors)
     mo.image(render.render_image())
+
+
+@app.cell
+def _(m):
+    m.UL
 
 
 @app.cell
