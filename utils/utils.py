@@ -1,15 +1,22 @@
+from enum import StrEnum
 from pathlib import Path
 
 import manim as m
 
 
+class Quality(StrEnum):
+    LOW = "low_quality"  # 854x480, 15 fps
+    MEDIUM = "medium_quality"  # 1280x720, 30 fps
+    HIGH = "high_quality"  # 1920x1080, 60 fps
+    PRODUCTION = "production_quality"  # 2560x1440, 60 fps
+    FOURK = "fourk_quality"
+
+
 class Render:
-    def __init__(
-        self,
-        scene: m.Scene,
-    ):
-        self.scene = scene
-        self.scene.render()
+    def __init__(self, scene_cls: m.Scene, quality=Quality.LOW):
+        with m.tempconfig({"quality": Quality(quality)}):
+            self.scene = scene_cls()
+            self.scene.render()
 
     def render_image(self) -> Path:
         return self.scene.renderer.file_writer.image_file_path

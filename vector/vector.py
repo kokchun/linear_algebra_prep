@@ -78,6 +78,39 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
 
     render = Render(vectors)
     mo.image(render.render_image())
+    return plane, v, v1, v2
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Animate the vectors
+    """)
+
+
+@app.cell
+def _(Render, m, mo, plane, v, v1, v2):
+    class _Vectors(m.Scene):
+        vectors = [v.vector((0, 0), end=(x, y)) for x, y in [v1, v2]]
+
+        def construct(self):
+            labels = [
+                v.label(vec, i, orientation, color=m.WHITE).shift(shift)
+                for i, (vec, orientation, shift) in enumerate(
+                    zip([v1, v2], [m.UR, m.UL], [m.LEFT * 0.5, m.RIGHT], strict=False),
+                    start=1,
+                )
+            ]
+
+            self.play(m.Write(plane))
+            self.wait(1)
+            self.play(*map(m.Create, self.vectors))
+            self.wait(1)
+            self.play(*map(m.Write, labels))
+
+    _video_path = Render(_Vectors()).render_video()
+
+    mo.video(src=_video_path, autoplay=True)
 
 
 @app.cell
@@ -110,7 +143,16 @@ def _(m):
 
 @app.cell
 def _():
-    return
+    from enum import StrEnum
+
+    class Quality(StrEnum):
+        LOW = "low_quality"  # 854x480, 15 fps
+        MEDIUM = "medium_quality"  # 1280x720, 30 fps
+        HIGH = "high_quality"  # 1920x1080, 60 fps
+        PRODUCTION = "production_quality"  # 2560x1440, 60 fps
+        FOURK = "fourk_quality"  # 3840x2160, 60 fps
+
+    Quality("low_quality")
 
 
 @app.cell
