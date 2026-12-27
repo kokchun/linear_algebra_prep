@@ -35,7 +35,16 @@ def _():
     )
 
     theme, quality
-    return Render, Vector2D, apply_theme, cartesian_plane, m, mo, theme
+    return (
+        Render,
+        Vector2D,
+        apply_theme,
+        cartesian_plane,
+        m,
+        mo,
+        quality,
+        theme,
+    )
 
 
 @app.cell
@@ -52,7 +61,7 @@ def _(mo):
 
 
 @app.cell
-def _(Render, Vector2D, cartesian_plane, m, mo):
+def _(Render, Vector2D, cartesian_plane, m, mo, quality):
     import numpy as np
 
     m.config.output_file = "vector.png"
@@ -77,7 +86,9 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
 
             self.add(plane, *self.vectors, *labels)
 
-    _image = Render(_Vectors, quality="medium_quality").render_image()
+    _image = Render(
+        _Vectors, quality=quality.value, filename="vectors.png"
+    ).render_image()
     mo.image(_image)
     return plane, v, v1, v2
 
@@ -90,7 +101,7 @@ def _(mo):
 
 
 @app.cell
-def _(Render, m, mo, plane, v, v1, v2):
+def _(Render, m, mo, plane, quality, v, v1, v2):
     class _Vectors(m.Scene):
         vectors = [v.vector((0, 0), end=(x, y)) for x, y in [v1, v2]]
 
@@ -109,7 +120,9 @@ def _(Render, m, mo, plane, v, v1, v2):
             self.wait(1)
             self.play(*map(m.Write, labels))
 
-    _video_path = Render(_Vectors, quality="high_quality").render_video()
+    _video_path = Render(
+        _Vectors, quality=quality.value, filename="vector.mp4"
+    ).render_video()
 
     mo.video(src=_video_path, autoplay=True)
 
