@@ -34,3 +34,17 @@ class Render:
 
     def render_video(self) -> Path:
         return self.scene.renderer.file_writer.movie_file_path
+
+
+def scale_group_to_frame(*mobjects):
+    group = m.VGroup(*mobjects)
+
+    # enlarge the group to minimum of number of times the frame is larger than either width or height
+    group.scale(
+        min(
+            (m.config.frame_width - 0.5) / group.width,
+            (m.config.frame_height - 0.5) / group.height,
+        )
+    ).move_to(m.ORIGIN)
+
+    return group

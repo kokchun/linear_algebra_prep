@@ -20,7 +20,7 @@ def _():
 
     from themes.themes import apply_theme
     from utils.geometry import Vector2D, cartesian_plane
-    from utils.utils import Render
+    from utils.utils import Render, scale_group_to_frame
 
     theme = mo.ui.dropdown(
         ["latte", "frappe", "macchiato", "mocha", "monokai"],
@@ -43,14 +43,15 @@ def _():
         m,
         mo,
         quality,
+        scale_group_to_frame,
         theme,
     )
 
 
 @app.cell
 def _(apply_theme, theme):
-    p = apply_theme(theme.value)
-    print(p)
+    colors = apply_theme(theme.value)
+    print(colors)
 
 
 @app.cell(hide_code=True)
@@ -61,10 +62,8 @@ def _(mo):
 
 
 @app.cell
-def _(Render, Vector2D, cartesian_plane, m, mo, quality):
+def _(Render, Vector2D, cartesian_plane, m, mo, quality, theme):
     import numpy as np
-
-    m.config.output_file = "vector.png"
 
     v1 = np.array([2, 2])
     v2 = np.array([-3, 4])
@@ -87,10 +86,10 @@ def _(Render, Vector2D, cartesian_plane, m, mo, quality):
             self.add(plane, *self.vectors, *labels)
 
     _image = Render(
-        _Vectors, quality=quality.value, filename="vectors.png"
+        _Vectors, quality=quality.value, filename="vectors.png", theme=theme.value
     ).render_image()
     mo.image(_image)
-    return plane, v, v1, v2
+    return np, plane, v, v1, v2
 
 
 @app.cell(hide_code=True)
@@ -101,7 +100,7 @@ def _(mo):
 
 
 @app.cell
-def _(Render, m, mo, plane, quality, v, v1, v2):
+def _(Render, m, mo, plane, quality, theme, v, v1, v2):
     class _Vectors(m.Scene):
         vectors = [v.vector((0, 0), end=(x, y)) for x, y in [v1, v2]]
 
@@ -116,15 +115,62 @@ def _(Render, m, mo, plane, quality, v, v1, v2):
 
             self.play(m.Write(plane))
             self.wait(1)
-            self.play(*map(m.Create, self.vectors))
+            self.play(*map(m.GrowArrow, self.vectors))
             self.wait(1)
             self.play(*map(m.Write, labels))
 
     _video_path = Render(
-        _Vectors, quality=quality.value, filename="vector.mp4"
+        _Vectors, quality=quality.value, filename="vector.mp4", theme=theme.value
     ).render_video()
 
     mo.video(src=_video_path, autoplay=True)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Adding vectors
+    """)
+
+
+@app.cell
+def _(
+    Render,
+    Vector2D,
+    cartesian_plane,
+    m,
+    mo,
+    np,
+    quality,
+    scale_group_to_frame,
+    theme,
+):
+    _v1 = np.array((1, 5))
+    _v2 = np.array((2, 3))
+
+    _plane = cartesian_plane(x_range=(-2, 6), y_range=(-1, 6), y_length=4)
+    _vector = Vector2D(_plane)
+    _vectors = [_vector.vector(end=v) for v in [_v1, _v2]]
+    _labels = [
+        _vector.label(v, i, color=m.WHITE) for i, v in enumerate([_v1, _v2], start=1)
+    ]
+
+    class _VectorAdd(m.Scene):
+        def construct(self):
+            group = scale_group_to_frame(_plane, *_vectors, *_labels)
+            self.add(group)
+
+    _img = Render(
+        _VectorAdd, filename="vector_add.png", quality=quality.value, theme=theme.value
+    ).render_image()
+    mo.image(_img)
+
+    return
+
+
+@app.cell
+def _():
+    return
 
 
 @app.cell
