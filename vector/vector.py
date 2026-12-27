@@ -28,10 +28,13 @@ def _():
         label="Theme",
     )
 
-    m.config.verbosity = "WARNING"
-    m.config.progress_bar = "none"
+    quality = mo.ui.dropdown(
+        [q + "_quality" for q in ["low", "medium", "high", "production", "fourk"]],
+        label="Quality",
+        value="medium_quality",
+    )
 
-    theme
+    theme, quality
     return Render, Vector2D, apply_theme, cartesian_plane, m, mo, theme
 
 
@@ -60,7 +63,7 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
     plane = cartesian_plane(x_range=(-5, 5), y_range=(-3, 5), x_length=14)
     v = Vector2D(plane)
 
-    class Vectors(m.Scene):
+    class _Vectors(m.Scene):
         vectors = [v.vector((0, 0), end=(x, y)) for x, y in [v1, v2]]
 
         def construct(self):
@@ -74,10 +77,8 @@ def _(Render, Vector2D, cartesian_plane, m, mo):
 
             self.add(plane, *self.vectors, *labels)
 
-    vectors = Vectors()
-
-    render = Render(vectors)
-    mo.image(render.render_image())
+    _image = Render(_Vectors, quality="medium_quality").render_image()
+    mo.image(_image)
     return plane, v, v1, v2
 
 
@@ -108,7 +109,7 @@ def _(Render, m, mo, plane, v, v1, v2):
             self.wait(1)
             self.play(*map(m.Write, labels))
 
-    _video_path = Render(_Vectors()).render_video()
+    _video_path = Render(_Vectors, quality="high_quality").render_video()
 
     mo.video(src=_video_path, autoplay=True)
 

@@ -3,6 +3,8 @@ from pathlib import Path
 
 import manim as m
 
+from themes.themes import apply_theme
+
 
 class Quality(StrEnum):
     LOW = "low_quality"  # 854x480, 15 fps
@@ -13,7 +15,10 @@ class Quality(StrEnum):
 
 
 class Render:
-    def __init__(self, scene_cls: m.Scene, quality=Quality.LOW):
+    def __init__(
+        self, scene_cls: m.Scene, quality=Quality.MEDIUM, theme: str = "monokai"
+    ):
+        apply_theme(theme)
         with m.tempconfig({"quality": Quality(quality)}):
             self.scene = scene_cls()
             self.scene.render()
