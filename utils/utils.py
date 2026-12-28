@@ -23,14 +23,18 @@ class Render:
         theme: str = "monokai",
     ):
         apply_theme(theme)
-        m.config.output_file = filename
 
-        with m.tempconfig({"quality": Quality(quality)}):
+        with m.tempconfig({"quality": Quality(quality), "output_file": filename}):
             self.scene = scene_cls()
             self.scene.render()
 
     def render_image(self) -> Path:
-        return self.scene.renderer.file_writer.image_file_path
+        path = Path(self.scene.renderer.file_writer.image_file_path)
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+        self.scene.renderer.update_frame(self.scene, ignore_skipping=True)
+        self.scene.renderer.camera.get_image().save(path)
+        return path
 
     def render_video(self) -> Path:
         return self.scene.renderer.file_writer.movie_file_path
