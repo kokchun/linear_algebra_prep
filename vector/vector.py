@@ -245,7 +245,7 @@ def _(
             self.play(m.Write(_label_v3))
 
     _render = Render(
-        _VectorSub, filename="vector_sub.png", quality=quality.value, theme=theme.value
+        _VectorSub, filename="vector_sub", quality=quality.value, theme=theme.value
     )
 
     _img, _video = _render.render_image(), _render.render_video()
@@ -257,7 +257,93 @@ def _(
 def _(mo):
     mo.md(r"""
     ## Scale vector
+
+    LLM generated code
     """)
+
+
+@app.cell
+def _(
+    Render,
+    cartesian_plane,
+    colors,
+    m,
+    mo,
+    quality,
+    scale_group_to_frame,
+    theme,
+):
+    _plane = cartesian_plane(x_range=(-5, 5), y_range=(-5, 5), y_length=4)
+
+    class _ScaleVector(m.Scene):
+        def construct(self):
+            plane = _plane.copy()
+            scale_group_to_frame(plane)
+            plane.to_edge(m.RIGHT)  # keep the text off the grid
+            k = m.ValueTracker(1)
+            text_color = colors["text"]
+
+            def make_arrow(value, color):
+                value = value if abs(value) > 0.001 else 0.001
+                return m.Arrow(
+                    plane.c2p(0, 0),
+                    plane.c2p(value, value),
+                    buff=0,
+                    stroke_width=3,
+                    tip_length=0.15,
+                    color=color,
+                )
+
+            original = make_arrow(1, colors["red"])
+            scaled = m.always_redraw(lambda: make_arrow(k.get_value(), m.YELLOW))
+
+            def number(value, color):
+                return m.DecimalNumber(
+                    value, num_decimal_places=2, font_size=32, color=color
+                )
+
+            def row(*items):
+                mobs = [
+                    m.Text(i, font_size=22, color=text_color)
+                    if isinstance(i, str)
+                    else i
+                    for i in items
+                ]
+                return m.VGroup(*mobs).arrange(m.RIGHT, buff=0.12)
+
+            def make_readout():
+                x = k.get_value()
+                return (
+                    m.VGroup(
+                        row("v = (1, 1)").set_color(colors["red"]),
+                        row("scale α =", number(x, text_color)),
+                        row(
+                            "αv = (", number(x, m.YELLOW), ",", number(x, m.YELLOW), ")"
+                        ),
+                    )
+                    .arrange(m.DOWN, aligned_edge=m.LEFT)
+                    .to_corner(m.UL)
+                )
+
+            self.play(m.Write(plane))
+            intro = make_readout()
+            self.play(m.GrowArrow(original), m.FadeIn(intro))
+            self.remove(intro)
+
+            readout = m.always_redraw(make_readout)
+            self.add(scaled, original, readout)  # original drawn on top
+            self.wait(1)
+
+            for target in (3, 0.5, -4, -2):
+                self.play(k.animate.set_value(target), run_time=2)
+                self.wait(1)
+
+    _render = Render(
+        _ScaleVector, filename="vector_scale", quality=quality.value, theme=theme.value
+    )
+    _img, _video = _render.render_image(), _render.render_video()
+
+    mo.vstack([mo.image(_img), mo.video(_video)])
 
 
 @app.cell
